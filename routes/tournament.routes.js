@@ -1,6 +1,10 @@
 // src/routes/tournament.routes.js
 const express = require('express');
-const { createTournament, addTeamDetails, addOfficials, getTournament,getMyTournaments } = require('../controllers/tournament.controller');
+const { createTournament, addTeamDetails, addOfficials,getAllTournamentsPublic,
+   getTournament,getMyTournaments,
+  addOfficial,
+  getAllOfficials,
+  hireOfficialsForTournament, } = require('../controllers/tournament.controller');
 const auth = require('../middleware/auth.middleware');
 const multer = require('multer');
 
@@ -27,6 +31,19 @@ router.post(
   upload.fields([{ name: 'banner', maxCount: 1 }, { name: 'logo', maxCount: 1 }]),
   createTournament
 );
+
+router.get('/', getAllTournamentsPublic);
+
+
+
+// Add a new official
+router.post('/off', addOfficial);
+
+// Get all available officials
+router.get('/off', getAllOfficials);
+
+// Hire officials for a specific tournament
+router.put('/hire/:tournamentId', hireOfficialsForTournament);
 
 // Step 2 - Add team details
 router.put('/:id/team-details', auth, addTeamDetails);

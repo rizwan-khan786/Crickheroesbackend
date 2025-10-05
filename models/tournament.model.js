@@ -27,6 +27,18 @@ const TournamentSchema = new mongoose.Schema(
     entryFees: Number,
     totalTeams: Number,
     requiredTeams: Number,
+
+
+     // 🏆 Winner & Runner-Up
+    winners: [
+      {
+        title: { type: String, enum: ['Winner', 'Runner-Up'], required: true },
+        prizeType: { type: String, enum: ['Cash', 'Trophy', 'Both'], required: true },
+        prizeAmount: { type: Number },
+        description: String, // optional note like "Gold Cup" or "₹50,000"
+      },
+    ],
+    
     winningPrize: { type: String, enum: ['Cash', 'Trophies', 'Both'] },
     matchOn: String,
     matchTiming: String,
@@ -36,15 +48,23 @@ const TournamentSchema = new mongoose.Schema(
     needOfficialAgain: { type: Boolean, default: false },
 
     // Step 3: Officials
+    // officials: [
+    //   {
+    //     type: { type: String, enum: ['Umpire', 'Scorer', 'LiveStreamer', 'Commentator'] },
+    //     days: Number,
+    //     matchesPerDay: Number,
+    //     budgetRange: String,
+    //     contactMethod: String, // phone/email/whatsapp
+    //   },
+    // ],
     officials: [
-      {
-        type: { type: String, enum: ['Umpire', 'Scorer', 'LiveStreamer', 'Commentator'] },
-        days: Number,
-        matchesPerDay: Number,
-        budgetRange: String,
-        contactMethod: String, // phone/email/whatsapp
-      },
-    ],
+  {
+    official: { type: mongoose.Schema.Types.ObjectId, ref: 'Official' },
+    costPerMatch: Number
+  }
+],
+totalOfficialCost: { type: Number, default: 0 },
+
 
     // Add to tournament.model.js
 pointsTable: [
